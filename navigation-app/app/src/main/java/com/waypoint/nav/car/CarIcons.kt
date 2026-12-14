@@ -5,6 +5,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
+import androidx.car.app.model.CarColor
 import androidx.car.app.model.CarIcon
 import androidx.core.graphics.PathParser
 import androidx.core.graphics.drawable.IconCompat
@@ -12,14 +13,28 @@ import com.waypoint.core.route.ManeuverKind
 import com.waypoint.core.route.Step
 import com.waypoint.nav.ui.IconPaths
 
-/** Car icons drawn from the same stroke artwork as the phone screens. */
+/**
+ * Car icons drawn from the same stroke artwork as the phone screens.
+ *
+ * Row, action and message icons carry [CarColor.DEFAULT] so the host recolours them for
+ * its current day or night look. Maneuver arrows are left untinted: the host draws them
+ * on its own navigation card, which keeps one colour scheme.
+ */
 object CarIcons {
     private const val SIZE = 96
     private val cache = HashMap<String, CarIcon>()
 
-    fun icon(path: String, color: Int = Color.WHITE, mirror: Boolean = false, rotate: Float = 0f, stroke: Float = 2.4f): CarIcon =
-        cache.getOrPut("$path|$color|$mirror|$rotate|$stroke") {
-            CarIcon.Builder(IconCompat.createWithBitmap(draw(path, color, mirror, rotate, stroke))).build()
+    fun icon(path: String, mirror: Boolean = false, rotate: Float = 0f, stroke: Float = 2.4f): CarIcon =
+        build(path, mirror, rotate, stroke, CarColor.DEFAULT)
+
+    private fun arrow(path: String, mirror: Boolean = false, rotate: Float = 0f, stroke: Float = 2.4f): CarIcon =
+        build(path, mirror, rotate, stroke, null)
+
+    private fun build(path: String, mirror: Boolean, rotate: Float, stroke: Float, tint: CarColor?): CarIcon =
+        cache.getOrPut("$path|$mirror|$rotate|$stroke|${tint != null}") {
+            CarIcon.Builder(IconCompat.createWithBitmap(draw(path, Color.WHITE, mirror, rotate, stroke)))
+                .apply { tint?.let { setTint(it) } }
+                .build()
         }
 
     fun maneuver(step: Step): CarIcon {
@@ -27,13 +42,13 @@ object CarIcons {
         val right = m.endsWith("right")
         val left = m.endsWith("left")
         return when {
-            step.kind == ManeuverKind.ARRIVE -> icon(IconPaths.FLAG, stroke = 2.6f)
-            step.kind == ManeuverKind.ROUNDABOUT || step.kind == ManeuverKind.ROUNDABOUT_EXIT -> icon(IconPaths.ROUNDABOUT)
-            step.kind == ManeuverKind.MERGE || step.kind == ManeuverKind.ON_RAMP -> icon(IconPaths.MERGE, mirror = left)
-            m == "uturn" -> icon(IconPaths.UTURN, mirror = right, stroke = 2.6f)
-            m.startsWith("slight") -> icon(IconPaths.STRAIGHT, rotate = if (right) 35f else -35f, stroke = 2.6f)
-            right || left -> icon(IconPaths.TURN_RIGHT, mirror = left, stroke = 2.6f)
-            else -> icon(IconPaths.STRAIGHT, stroke = 2.6f)
+            step.kind == ManeuverKind.ARRIVE -> arrow(IconPaths.FLAG, stroke = 2.6f)
+            step.kind == ManeuverKind.ROUNDABOUT || step.kind == ManeuverKind.ROUNDABOUT_EXIT -> arrow(IconPaths.ROUNDABOUT)
+            step.kind == ManeuverKind.MERGE || step.kind == ManeuverKind.ON_RAMP -> arrow(IconPaths.MERGE, mirror = left)
+            m == "uturn" -> arrow(IconPaths.UTURN, mirror = right, stroke = 2.6f)
+            m.startsWith("slight") -> arrow(IconPaths.STRAIGHT, rotate = if (right) 35f else -35f, stroke = 2.6f)
+            right || left -> arrow(IconPaths.TURN_RIGHT, mirror = left, stroke = 2.6f)
+            else -> arrow(IconPaths.STRAIGHT, stroke = 2.6f)
         }
     }
 

@@ -24,7 +24,8 @@ import org.maplibre.android.maps.MapView
 /**
  * Draws the Waypoint map on the car screen. The host hands us a Surface; we put a
  * VirtualDisplay on it and show a Presentation that hosts an ordinary MapView, so the
- * car gets exactly the same style and layers as the phone.
+ * car gets exactly the same layers as the phone. Day or night follows the car's own
+ * signal ([CarContext.isDarkMode]), not the phone's Appearance setting.
  */
 class CarMapRenderer(
     private val carContext: CarContext,
@@ -72,7 +73,7 @@ class CarMapRenderer(
         view.onCreate(null)
         view.onStart()
         view.onResume()
-        c.attach(view, interactive = false)
+        c.attach(view, interactive = false, dark = carContext.isDarkMode)
         p.show()
         presentation = p
         mapView = view
@@ -101,6 +102,11 @@ class CarMapRenderer(
             else -> 0.0
         }
         if (delta != 0.0) controller?.zoomBy(delta)
+    }
+
+    /** The car switched between day and night: follow it without rebuilding the display. */
+    fun onCarConfigurationChanged() {
+        controller?.setDark(carContext.isDarkMode)
     }
 
     fun zoomBy(delta: Double) = controller?.zoomBy(delta)
