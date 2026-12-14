@@ -1,3 +1,7 @@
+> **Waypoint navigation app (Android, UK)**: also in this repository, in [`navigation-app/`](navigation-app/README.md).
+>
+> [![Download APK](https://img.shields.io/badge/Download-waypoint.apk-FF4FA3?style=for-the-badge&logo=android&logoColor=white&labelColor=0A0E1A)](https://github.com/JahangirB/Browser-/releases/latest/download/waypoint.apk)
+
 # Private RBI: your own remote browser
 
 A real, headful Chromium runs on your server. You see it in a tab on your laptop and control it with your own mouse, keyboard, scroll wheel and clipboard. Websites only ever see the server.
