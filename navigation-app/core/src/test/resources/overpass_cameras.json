@@ -1,0 +1,5 @@
+{"version":0.6,"elements":[
+ {"type":"node","id":101,"lat":51.4890,"lon":-0.2210,"tags":{"highway":"speed_camera","maxspeed":"30 mph"}},
+ {"type":"node","id":102,"lat":51.5200,"lon":-0.3000,"tags":{"highway":"speed_camera"}},
+ {"type":"way","id":103,"tags":{"highway":"speed_camera"}}
+]}

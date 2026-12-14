@@ -1,0 +1,8 @@
+{"type":"FeatureCollection","features":[
+ {"type":"Feature","geometry":{"type":"Point","coordinates":[-0.1585,51.5237]},"properties":{"osm_id":1,"name":"Sherlock Holmes Museum","housenumber":"221B","street":"Baker Street","postcode":"NW1 6XE","city":"London","country":"United Kingdom","osm_key":"tourism","osm_value":"museum","type":"house"}},
+ {"type":"Feature","geometry":{"type":"Point","coordinates":[-0.1570,51.5226]},"properties":{"osm_id":2,"name":"Baker Street","city":"London","postcode":"NW1","country":"United Kingdom","osm_key":"highway","osm_value":"secondary","type":"street"}},
+ {"type":"Feature","geometry":{"type":"Point","coordinates":[-2.5879,51.4545]},"properties":{"osm_id":3,"housenumber":"12","street":"Park Street","city":"Bristol","postcode":"BS1 5HX","country":"United Kingdom","type":"house"}},
+ {"type":"Feature","geometry":{"type":"Point","coordinates":[-1.2577,51.7520]},"properties":{"osm_id":4,"name":"Oxford","state":"England","country":"United Kingdom","type":"city"}},
+ {"type":"Feature","properties":{"osm_id":5,"name":"No geometry"}},
+ {"type":"Feature","geometry":{"type":"Point","coordinates":[-0.1,51.5]},"properties":{"osm_id":6,"country":"United Kingdom"}}
+]}

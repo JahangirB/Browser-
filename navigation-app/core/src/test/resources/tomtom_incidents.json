@@ -1,0 +1,7 @@
+{"incidents":[
+ {"type":"Feature","geometry":{"type":"Point","coordinates":[-0.4543,51.4700]},"properties":{"id":"tt-1","iconCategory":1,"magnitudeOfDelay":3,"events":[{"description":"Accident","code":201,"iconCategory":1}],"startTime":"2026-12-14T15:20:00Z","from":"J14","to":"J15","roadNumbers":["M25"]}},
+ {"type":"Feature","geometry":{"type":"LineString","coordinates":[[-0.2000,51.6000],[-0.2100,51.6100]]},"properties":{"id":"tt-2","iconCategory":6,"magnitudeOfDelay":2,"events":[{"description":"Stationary traffic","code":101,"iconCategory":6}],"startTime":"2026-12-14T15:00:00Z","from":"Brent Cross","to":"Staples Corner","roadNumbers":["A406"]}},
+ {"type":"Feature","geometry":{"type":"Point","coordinates":[-1.9000,52.4800]},"properties":{"id":"tt-3","iconCategory":8,"events":[{"description":"Road closed","code":401,"iconCategory":8}],"roadNumbers":[]}},
+ {"type":"Feature","geometry":{"type":"Point","coordinates":[-2.2400,53.4800]},"properties":{"id":"tt-4","iconCategory":14,"events":[{"description":"Broken down vehicle","code":211,"iconCategory":14}]}},
+ {"type":"Feature","properties":{"id":"tt-5","iconCategory":9}}
+]}
