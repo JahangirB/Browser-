@@ -2,7 +2,7 @@
 
 [![Download APK](https://img.shields.io/badge/Download-waypoint.apk-FF4FA3?style=for-the-badge&logo=android&logoColor=white&labelColor=0A0E1A)](https://github.com/JahangirB/Browser-/releases/latest/download/waypoint.apk)
 
-Waypoint is a turn-by-turn navigation app for Android, focused on the UK. The map is real OpenStreetMap data drawn in a dark neon style. It has live incidents, driver reports like Waze, spoken directions and Android Auto.
+Waypoint is a turn-by-turn navigation app for Android, focused on the UK. The map is real OpenStreetMap data, drawn in a neon night style or a bright day style. It has live incidents, driver reports like Waze, spoken directions and Android Auto.
 
 The button above always downloads the newest build. A new build is published automatically each time the app's code changes.
 
@@ -41,6 +41,22 @@ On the car screen you get Home, Work and recent places, search (typing is blocke
 ### About Waze data
 
 Waze doesn't offer a public feed of its police, crash and hazard reports. Its partner programme (Waze for Cities) is only for road authorities, and copying data out of the Waze app breaks its terms. Waypoint uses open feeds instead, plus its own driver reports, and has the **Open in Waze** button for when you want Waze itself.
+
+## Appearance
+
+Waypoint has two looks, each designed for its own conditions rather than one being an inverted copy of the other:
+
+- **Dark**: the neon night map, made for driving after dark.
+- **Light**: a bright day map with deeper colours and darker labels, made to stay readable in sunlight and glare. Floating cards get a soft shadow so they stand off the map.
+
+Choose in **Settings → Appearance**:
+
+- **Auto** (the default): light from sunrise to sunset where you are, dark the rest of the time. It works out sunrise and sunset from your location, so it changes at the right time anywhere in the UK, from Cornwall to Shetland. Before your location is known it follows your phone's dark-theme setting.
+- **Light** or **Dark**: always that look.
+
+Switching never interrupts a drive: the route, reports and your position stay on the map.
+
+In the car, Android Auto uses the car's own day and night setting (usually tied to the headlights), whatever the phone is set to.
 
 ## Optional services
 
