@@ -49,12 +49,12 @@ The reasoning behind it:
 - **Labels:**
   - Road labels `#465066` with a white halo.
   - Place labels `#1B2233`, uppercase and spaced as in dark mode.
-  - Road numbers dark teal `#0B7C72` with a white halo.
+  - Road numbers dark teal `#0A7D73` with a white halo.
 - **Incidents:** a white disc with a coloured ring and glyph:
   - police `#2563EB`
   - crash and closure `#D92D43`
-  - camera `#0E9F92`
-  - hazard, traffic and roadworks `#D9730D`
+  - camera `#0A7D73`
+  - hazard, traffic and roadworks `#A9570A`
   - other `#687188`
 - **Destination and car:**
   - Destination `#FFC21A` with a `#141A2B` stroke.
@@ -69,20 +69,23 @@ The reasoning behind it:
 | panelDeep | `#E9EDF3` | `#0F1422` |
 | line | `#D3D9E3` | `#2E3954` |
 | lineSoft | `#E5E9F0` | `#1C2438` |
+| chip (small tags) | `#F3F5F9` | `#1C2438` |
 | text | `#111726` | `#EEF1F7` |
 | soft | `#384156` | `#C3CADB` |
 | muted | `#5E6880` | `#9AA4BC` |
 | translucent (floating cards) | `#F5FFFFFF` | `#EB0A0E1A` |
 | onAccent | `#FFFFFF` | `#0A0E1A` |
 | pink | `#E0287D` | `#FF4FA3` |
-| teal | `#0E9F92` | `#34E5D2` |
-| orange | `#D9730D` | `#FFB347` |
-| yellow | `#F2B200` | `#FFD84D` |
+| teal | `#0A7D73` | `#34E5D2` |
+| orange | `#A9570A` | `#FFB347` |
+| yellow | `#976000` | `#FFD84D` |
 | blue | `#2563EB` | `#5B9BFF` |
 | red | `#D92D43` | `#FF4F5E` |
 | redText | `#B81F33` | `#FF8A94` |
 
 The light theme also adds a soft shadow under floating cards. Over a light map, see-through white alone doesn't separate them enough.
+
+Light teal, orange and yellow were first drafted as `#0E9F92`, `#D9730D` and `#F2B200`. The contrast checks below failed them on land and as small text, so they were deepened.
 
 ## Checks that make "readable" testable
 
@@ -94,6 +97,7 @@ These WCAG contrast checks run as unit tests on the light palette:
 | muted on panel | 4.5:1 |
 | text on translucent card over land | 7:1 |
 | each accent used as an icon or ring on panel or land | 3:1 |
+| each accent used as small text (teal, orange, yellow, redText) on panel and chip | 4.5:1 |
 | onAccent on pink and orange (button and turn tiles) | 3:1 |
 | route core on land and on white road | 3:1 |
 | road labels on land | 4.5:1 |
