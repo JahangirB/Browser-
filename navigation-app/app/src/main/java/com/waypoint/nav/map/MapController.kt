@@ -126,6 +126,13 @@ class MapController(context: Context) {
         map?.easeCamera(CameraUpdateFactory.zoomBy(delta), 300)
     }
 
+    /** Pans the map by a screen offset (Android Auto touchpad / touchscreen drag). */
+    fun scrollBy(dx: Float, dy: Float) {
+        val m = map ?: return
+        userMovedMap = true
+        m.scrollBy(dx, dy, 0)
+    }
+
     fun recenter() {
         userMovedMap = false
     }

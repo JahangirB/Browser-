@@ -21,6 +21,8 @@ android {
         buildConfigField("String", "SUPABASE_URL", "\"${secret("WAYPOINT_SUPABASE_URL")}\"")
         buildConfigField("String", "SUPABASE_ANON_KEY", "\"${secret("WAYPOINT_SUPABASE_ANON_KEY")}\"")
         buildConfigField("String", "TOMTOM_KEY", "\"${secret("WAYPOINT_TOMTOM_KEY")}\"")
+        // Phones only: leave out the x86 map engine builds that exist for emulators.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
     signingConfigs {
@@ -82,4 +84,5 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.coroutines.android)
     implementation(libs.coroutines.play)
+    testImplementation(libs.junit)
 }
