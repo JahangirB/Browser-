@@ -66,7 +66,7 @@ The reasoning behind it:
 |---|---|---|
 | surface | `#F3F5F9` | `#0A0E1A` |
 | panel | `#FFFFFF` | `#141A2B` |
-| panelDeep | `#E9EDF3` | `#0F1422` |
+| sheet (bottom sheets over the map) | `#FFFFFF` | `#0F1422` |
 | line | `#D3D9E3` | `#2E3954` |
 | lineSoft | `#E5E9F0` | `#1C2438` |
 | chip (small tags) | `#F3F5F9` | `#1C2438` |
@@ -82,6 +82,8 @@ The reasoning behind it:
 | blue | `#2563EB` | `#5B9BFF` |
 | red | `#D92D43` | `#FF4F5E` |
 | redText | `#B81F33` | `#FF8A94` |
+| selected (chosen option) | `#FCE9F2` | `#1A1424` |
+| scrim (behind modals) | `#8C1B2233` | `#C705070E` |
 
 The light theme also adds a soft shadow under floating cards. Over a light map, see-through white alone doesn't separate them enough.
 

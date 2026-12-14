@@ -20,14 +20,23 @@ class PaletteTest {
 
     @Test fun darkPaletteIsTheExistingTheme() {
         val d = Palettes.DARK
-        assertEquals(0xFF0A0E1AL, d.surface); assertEquals(0xFF141A2BL, d.panel); assertEquals(0xFF0F1422L, d.panelDeep)
+        assertEquals(0xFF0A0E1AL, d.surface); assertEquals(0xFF141A2BL, d.panel); assertEquals(0xFF0F1422L, d.sheet)
         assertEquals(0xFF2E3954L, d.line); assertEquals(0xFF1C2438L, d.lineSoft); assertEquals(0xFF1C2438L, d.chip)
         assertEquals(0xFFEEF1F7L, d.text); assertEquals(0xFFC3CADBL, d.soft); assertEquals(0xFF9AA4BCL, d.muted)
         assertEquals(0xEB0A0E1AL, d.translucent); assertEquals(0xFF0A0E1AL, d.onAccent)
         assertEquals(0xFFFF4FA3L, d.pink); assertEquals(0xFF34E5D2L, d.teal); assertEquals(0xFFFFB347L, d.orange)
         assertEquals(0xFFFFD84DL, d.yellow); assertEquals(0xFF5B9BFFL, d.blue); assertEquals(0xFFFF4F5EL, d.red)
         assertEquals(0xFFFF8A94L, d.redText)
+        assertEquals(0xFF1A1424L, d.selected); assertEquals(0xC705070EL, d.scrim)
     }
+
+    @Test fun lightSheetsStandOffTheMap() =
+        atLeast(1.12, light.sheet, LightMap.LAND, "bottom sheet vs land")
+
+    @Test fun lightSelectedOptionsStayReadable() = atLeast(7.0, light.text, light.selected, "text on selected")
+
+    @Test fun lightScrimDimsTheMapBehindModals() =
+        atLeast(1.8, LightMap.LAND, Contrast.over(light.scrim, LightMap.LAND), "land vs dimmed land")
 
     @Test fun lightBodyTextIsHighContrast() {
         atLeast(7.0, light.text, light.panel, "text on panel")

@@ -56,6 +56,7 @@ import com.waypoint.core.incidents.IncidentType
 import com.waypoint.core.reports.ReportRules
 import com.waypoint.core.search.Place
 import com.waypoint.core.units.UkUnits
+import com.waypoint.core.theme.Appearance
 import com.waypoint.nav.data.DriveLayout
 import com.waypoint.nav.data.SearchClient
 import com.waypoint.nav.nav.NavigationSession
@@ -70,7 +71,7 @@ enum class SearchTarget { DESTINATION, HOME, WORK }
 fun BoxScope.BrowseOverlay(ui: UiState, onSearch: () -> Unit, onSettings: () -> Unit, onReport: () -> Unit, onRecenter: () -> Unit) {
     Row(
         Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(12.dp).fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp)).background(W.Translucent).border(1.dp, W.Line, RoundedCornerShape(18.dp))
+            .floating(RoundedCornerShape(18.dp)).clip(RoundedCornerShape(18.dp)).background(W.Translucent).border(1.dp, W.Line, RoundedCornerShape(18.dp))
             .clickable(role = Role.Button, onClick = onSearch).padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -83,11 +84,11 @@ fun BoxScope.BrowseOverlay(ui: UiState, onSearch: () -> Unit, onSettings: () -> 
     ) {
         RoundButton(IconPaths.GEAR, "Settings", onSettings)
         RoundButton(IconPaths.TARGET, "Recenter map", onRecenter)
-        RoundButton(IconPaths.WARNING, "Report a hazard", onReport, size = 64.dp, fill = W.Orange, tint = W.Night, border = false)
+        RoundButton(IconPaths.WARNING, "Report a hazard", onReport, size = 64.dp, fill = W.Orange, tint = W.OnAccent, border = false)
     }
     Row(
         Modifier.align(Alignment.BottomStart).navigationBarsPadding().padding(16.dp)
-            .clip(RoundedCornerShape(16.dp)).background(W.Translucent).padding(horizontal = 14.dp, vertical = 8.dp),
+            .floating(RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp)).background(W.Translucent).padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         BasicText(UkUnits.mph(ui.speedMps).toString(), style = hud(38.sp))
@@ -117,7 +118,7 @@ fun SearchScreen(ui: UiState, target: SearchTarget, onPick: (Place) -> Unit, onC
     }
 
     Column(
-        Modifier.fillMaxSize().background(W.Night).statusBarsPadding().imePadding().padding(horizontal = 20.dp),
+        Modifier.fillMaxSize().background(W.Surface).statusBarsPadding().imePadding().padding(horizontal = 20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -176,7 +177,8 @@ fun BoxScope.RouteChoice(ui: UiState) {
     val context = LocalContext.current
     Column(
         Modifier.align(Alignment.BottomCenter).fillMaxWidth()
-            .clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)).background(W.PanelDeep)
+            .floating(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
+            .clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)).background(W.Sheet)
             .border(1.dp, W.Line, RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
             .navigationBarsPadding().padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -191,7 +193,7 @@ fun BoxScope.RouteChoice(ui: UiState) {
             }
             Column(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
-                    .background(if (selected) Color(0xFF1A1424) else Color.Transparent)
+                    .background(if (selected) W.Selected else Color.Transparent)
                     .border(if (selected) 2.dp else 1.dp, if (selected) W.Pink else W.Line, RoundedCornerShape(14.dp))
                     .clickable(role = Role.Button) { NavigationSession.selectRoute(i) }.padding(horizontal = 14.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -201,8 +203,8 @@ fun BoxScope.RouteChoice(ui: UiState) {
                     BasicText("${UkUnits.distance(r.distanceMeters)}${if (r.summary.isNotEmpty()) " · via ${r.summary}" else ""}", style = body(13.sp, color = W.Soft), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    if (i == 0) Tag("Fastest", W.Pink, W.Night)
-                    Tag(if (reports == 0) "No reports" else "$reports on route", W.LineSoft, if (reports == 0) W.Soft else W.Orange)
+                    if (i == 0) Tag("Fastest", W.Pink, W.OnAccent)
+                    Tag(if (reports == 0) "No reports" else "$reports on route", W.Chip, if (reports == 0) W.Soft else W.Orange)
                 }
             }
         }
@@ -231,11 +233,11 @@ private val WHEEL = listOf(
 /** Board 3: tap a hazard on the wheel to report it at your position. */
 @Composable
 fun ReportWheel(ui: UiState, onClose: () -> Unit) {
-    Box(Modifier.fillMaxSize().background(Color(0xC705070E)).clickable(onClick = onClose), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxSize().background(W.Scrim).clickable(onClick = onClose), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(20.dp)) {
             BasicText("REPORT", style = hud(40.sp).copy(letterSpacing = 3.sp))
-            Box(Modifier.size(300.dp).clip(CircleShape).background(Color(0xF0141A2B)).border(2.dp, W.Line, CircleShape), contentAlignment = Alignment.Center) {
-                Box(Modifier.size(112.dp).clip(CircleShape).background(W.Night).border(2.dp, W.Line, CircleShape), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(300.dp).clip(CircleShape).background(W.Panel.copy(alpha = 0.94f)).border(2.dp, W.Line, CircleShape), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(112.dp).clip(CircleShape).background(W.Surface).border(2.dp, W.Line, CircleShape), contentAlignment = Alignment.Center) {
                     BasicText("Tap to\nsend", style = body(12.sp, color = W.Soft).copy(textAlign = TextAlign.Center))
                 }
                 WHEEL.forEachIndexed { i, type ->
@@ -264,15 +266,24 @@ fun SettingsScreen(onSetPlace: (SearchTarget) -> Unit, onClose: () -> Unit) {
     val s = NavigationSession.settings
     var layout by remember { mutableStateOf(s.layout) }
     var voice by remember { mutableStateOf(s.voice) }
+    var appearance by remember { mutableStateOf(s.appearance) }
     var key by remember { mutableStateOf(s.userTomTomKey) }
     Column(
-        Modifier.fillMaxSize().background(W.Night).statusBarsPadding().navigationBarsPadding().imePadding()
+        Modifier.fillMaxSize().background(W.Surface).statusBarsPadding().navigationBarsPadding().imePadding()
             .verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(22.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             RoundButton(IconPaths.BACK, "Back", { s.tomTomKey = key; onClose() }, size = 44.dp)
             BasicText("SETTINGS", style = hud(36.sp).copy(letterSpacing = 1.sp))
+        }
+        Section("Appearance") {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(Appearance.AUTO to "Auto", Appearance.LIGHT to "Light", Appearance.DARK to "Dark").forEach { (a, label) ->
+                    Choice(label, appearance == a, Modifier.weight(1f)) { appearance = a; NavigationSession.setAppearance(a) }
+                }
+            }
+            BasicText("Auto is light from sunrise to sunset where you are. In the car, Android Auto uses the car's own day and night setting.", style = body(13.sp, color = W.Soft))
         }
         Section("Driving screen") {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -322,7 +333,7 @@ private fun Section(title: String, content: @Composable () -> Unit) {
 @Composable
 private fun Choice(text: String, on: Boolean, modifier: Modifier, onClick: () -> Unit) {
     Box(
-        modifier.height(48.dp).clip(RoundedCornerShape(12.dp)).background(if (on) Color(0xFF1A1424) else Color.Transparent)
+        modifier.height(48.dp).clip(RoundedCornerShape(12.dp)).background(if (on) W.Selected else Color.Transparent)
             .border(if (on) 2.dp else 1.dp, if (on) W.Pink else W.Line, RoundedCornerShape(12.dp))
             .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
@@ -344,8 +355,9 @@ private fun PlaceRow(label: String, value: String?, onSet: () -> Unit) {
 @Composable
 fun BoxScope.ArrivedCard(ui: UiState) {
     Column(
-        Modifier.align(Alignment.BottomCenter).fillMaxWidth().clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
-            .background(W.PanelDeep).navigationBarsPadding().padding(24.dp),
+        Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+            .floating(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
+            .clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)).background(W.Sheet).navigationBarsPadding().padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         BasicText("YOU'VE ARRIVED", style = hud(36.sp, color = W.Yellow).copy(letterSpacing = 1.sp))

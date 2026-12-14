@@ -1,6 +1,15 @@
 package com.waypoint.nav.ui
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -9,26 +18,55 @@ import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
+import com.waypoint.core.theme.Palette
+import com.waypoint.core.theme.Palettes
 import com.waypoint.nav.R
 
-object W {
-    val Night = Color(0xFF0A0E1A)
-    val Panel = Color(0xFF141A2B)
-    val PanelDeep = Color(0xFF0F1422)
-    val Line = Color(0xFF2E3954)
-    val LineSoft = Color(0xFF1C2438)
-    val Text = Color(0xFFEEF1F7)
-    val Soft = Color(0xFFC3CADB)
-    val Muted = Color(0xFF9AA4BC)
-    val Pink = Color(0xFFFF4FA3)
-    val Teal = Color(0xFF34E5D2)
-    val Orange = Color(0xFFFFB347)
-    val Yellow = Color(0xFFFFD84D)
-    val Blue = Color(0xFF5B9BFF)
-    val Red = Color(0xFFFF4F5E)
-    val RedText = Color(0xFFFF8A94)
-    val Translucent = Color(0xEB0A0E1A)
+/** Colour roles for one theme. Built from the core palettes; screens read them through [W]. */
+@Immutable
+class WColors(p: Palette, val isDark: Boolean) {
+    val Surface = Color(p.surface)
+    val Panel = Color(p.panel)
+    val Sheet = Color(p.sheet)
+    val Line = Color(p.line)
+    val LineSoft = Color(p.lineSoft)
+    val Chip = Color(p.chip)
+    val Text = Color(p.text)
+    val Soft = Color(p.soft)
+    val Muted = Color(p.muted)
+    val Translucent = Color(p.translucent)
+    val OnAccent = Color(p.onAccent)
+    val Pink = Color(p.pink)
+    val Teal = Color(p.teal)
+    val Orange = Color(p.orange)
+    val Yellow = Color(p.yellow)
+    val Blue = Color(p.blue)
+    val Red = Color(p.red)
+    val RedText = Color(p.redText)
+    val Selected = Color(p.selected)
+    val Scrim = Color(p.scrim)
 }
+
+private val DarkColors = WColors(Palettes.DARK, isDark = true)
+private val LightColors = WColors(Palettes.LIGHT, isDark = false)
+
+val LocalW = staticCompositionLocalOf { DarkColors }
+
+/** The current theme's colours. */
+val W: WColors
+    @Composable @ReadOnlyComposable get() = LocalW.current
+
+@Composable
+fun WaypointTheme(dark: Boolean, content: @Composable () -> Unit) =
+    CompositionLocalProvider(LocalW provides if (dark) DarkColors else LightColors, content = content)
+
+/**
+ * Lift for cards floating over the map. In light mode a translucent white card alone
+ * doesn't separate from a light map, so it gets a soft shadow; dark mode stays flat.
+ */
+@Composable
+fun Modifier.floating(shape: Shape): Modifier =
+    if (W.isDark) this else this.shadow(10.dp, shape, clip = false, ambientColor = Color(0x33111726), spotColor = Color(0x40111726))
 
 @OptIn(ExperimentalTextApi::class)
 private fun inter(weight: Int) = Font(
@@ -43,8 +81,12 @@ val Barlow = FontFamily(
 )
 val Inter = FontFamily(inter(400), inter(500), inter(600), inter(700))
 
+@Composable
+@ReadOnlyComposable
 fun hud(size: TextUnit, weight: FontWeight = FontWeight.ExtraBold, color: Color = W.Text) =
     TextStyle(fontFamily = Barlow, fontWeight = weight, fontSize = size, color = color, lineHeight = size * 1.05)
 
+@Composable
+@ReadOnlyComposable
 fun body(size: TextUnit = 15.sp, weight: FontWeight = FontWeight.Normal, color: Color = W.Text) =
     TextStyle(fontFamily = Inter, fontWeight = weight, fontSize = size, color = color, lineHeight = size * 1.4)

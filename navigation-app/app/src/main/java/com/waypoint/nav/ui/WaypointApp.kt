@@ -13,6 +13,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.clickable
 import androidx.compose.runtime.Composable
+import com.waypoint.nav.nav.UiState
+import com.waypoint.core.theme.resolveDark
+import com.waypoint.core.theme.Appearance
+import com.waypoint.core.geo.LatLng
+import androidx.compose.runtime.produceState
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -40,10 +46,32 @@ private sealed interface Overlay {
     data object Report : Overlay
 }
 
+/** Root: resolves light/dark from the Appearance setting, then draws the app in that theme. */
 @Composable
-fun WaypointApp() {
-    val context = LocalContext.current
+fun WaypointApp(onThemeChanged: (dark: Boolean) -> Unit = {}) {
     val ui by NavigationSession.state.collectAsStateWithLifecycle()
+    val dark = rememberDark(ui.appearance, ui.position)
+    LaunchedEffect(dark) { onThemeChanged(dark) }
+    WaypointTheme(dark) { AppContent(ui, dark) }
+}
+
+/**
+ * Light or dark right now. Auto re-checks the sun every minute; before the first GPS fix
+ * it follows the phone's dark setting. Only whether we have a position matters for that
+ * fallback, so the theme doesn't flicker as the position updates.
+ */
+@Composable
+private fun rememberDark(appearance: Appearance, position: LatLng?): Boolean {
+    val systemDark = isSystemInDarkTheme()
+    val now by produceState(System.currentTimeMillis()) {
+        while (true) { delay(60_000); value = System.currentTimeMillis() }
+    }
+    return resolveDark(appearance, position, now, systemDark)
+}
+
+@Composable
+private fun AppContent(ui: UiState, dark: Boolean) {
+    val context = LocalContext.current
     val controller = remember { MapController(context) }
     var overlay by remember { mutableStateOf<Overlay>(Overlay.None) }
     var layout by remember { mutableStateOf(NavigationSession.settings.layout) }
@@ -76,9 +104,10 @@ fun WaypointApp() {
     val recenter: () -> Unit = { controller.recenter(); ui.position?.let { controller.follow(it, ui.bearing, driving) } }
     val openReport: () -> Unit = { overlay = Overlay.Report }
 
-    Box(Modifier.fillMaxSize().background(W.Night)) {
+    Box(Modifier.fillMaxSize().background(W.Surface)) {
         WaypointMap(
             controller,
+            dark,
             if (compact) Modifier.align(Alignment.BottomStart).navigationBarsPadding()
                 .padding(start = 20.dp, bottom = COMPACT_MAP_BOTTOM).size(COMPACT_MAP_SIZE)
                 .clip(RoundedCornerShape(30.dp)).border(2.dp, W.Line, RoundedCornerShape(30.dp))
@@ -109,7 +138,7 @@ fun WaypointApp() {
             BasicText(
                 msg, style = body(14.sp),
                 modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 90.dp, start = 24.dp, end = 24.dp)
-                    .clip(RoundedCornerShape(14.dp)).background(W.Panel).border(1.dp, W.Teal, RoundedCornerShape(14.dp))
+                    .floating(RoundedCornerShape(14.dp)).clip(RoundedCornerShape(14.dp)).background(W.Panel).border(1.dp, W.Teal, RoundedCornerShape(14.dp))
                     .clickable { NavigationSession.clearMessage() }.padding(14.dp),
             )
         }

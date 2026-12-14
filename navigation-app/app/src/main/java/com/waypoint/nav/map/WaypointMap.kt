@@ -2,6 +2,7 @@ package com.waypoint.nav.map
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -14,12 +15,12 @@ import org.maplibre.android.maps.MapView
 
 /** A MapView bound to the screen's lifecycle and driven by [controller]. */
 @Composable
-fun WaypointMap(controller: MapController, modifier: Modifier = Modifier) {
+fun WaypointMap(controller: MapController, dark: Boolean, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val mapView = remember {
         MapLibre.getInstance(context)
-        MapView(context).also { it.onCreate(null); controller.attach(it) }
+        MapView(context).also { it.onCreate(null); controller.attach(it, dark = dark) }
     }
     DisposableEffect(lifecycle, mapView) {
         val observer = LifecycleEventObserver { _, event ->
@@ -38,5 +39,7 @@ fun WaypointMap(controller: MapController, modifier: Modifier = Modifier) {
             mapView.onDestroy()
         }
     }
+    // Swap the style when the theme changes; routes, incidents and camera are kept.
+    LaunchedEffect(dark) { controller.setDark(dark) }
     AndroidView(factory = { mapView }, modifier = modifier)
 }

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,7 +33,7 @@ import com.waypoint.core.incidents.IncidentType
 @Composable
 fun RoundButton(icon: String, label: String, onClick: () -> Unit, size: Dp = 48.dp, fill: Color = W.Translucent, tint: Color = W.Text, border: Boolean = true) {
     Box(
-        Modifier.size(size).clip(CircleShape).background(fill)
+        Modifier.size(size).floating(CircleShape).clip(CircleShape).background(fill)
             .then(if (border) Modifier.border(1.dp, W.Line, CircleShape) else Modifier)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics { contentDescription = label },
@@ -53,7 +54,7 @@ fun PillButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier,
     ) {
         BasicText(
             text,
-            style = if (primary) hud(22.sp, color = W.Night).copy(letterSpacing = 1.5.sp)
+            style = if (primary) hud(22.sp, color = W.OnAccent).copy(letterSpacing = 1.5.sp)
             else body(14.sp, FontWeight.SemiBold, if (danger) W.RedText else W.Text),
         )
     }
@@ -69,6 +70,8 @@ fun Bar(fraction: Float, color: Color, label: String, modifier: Modifier = Modif
     }
 }
 
+@Composable
+@ReadOnlyComposable
 fun incidentColor(type: IncidentType): Color = when (type) {
     IncidentType.POLICE -> W.Blue
     IncidentType.CRASH, IncidentType.CLOSURE -> W.Red

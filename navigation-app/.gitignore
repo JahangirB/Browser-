@@ -7,3 +7,4 @@ local.properties
 
 # The repository root ignores data/ (browser profile volume); this is source code.
 !app/src/main/java/com/waypoint/nav/data/
+!app/src/test/java/com/waypoint/nav/data/

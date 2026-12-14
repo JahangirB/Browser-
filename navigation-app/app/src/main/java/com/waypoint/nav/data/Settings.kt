@@ -3,6 +3,7 @@ package com.waypoint.nav.data
 import android.content.Context
 import com.waypoint.core.geo.LatLng
 import com.waypoint.core.search.Place
+import com.waypoint.core.theme.Appearance
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -15,6 +16,11 @@ class Settings(context: Context) {
     var layout: DriveLayout
         get() = runCatching { DriveLayout.valueOf(prefs.getString("layout", null) ?: "") }.getOrDefault(DriveLayout.FULL_MAP)
         set(v) = prefs.edit().putString("layout", v.name).apply()
+
+    /** Auto follows sunrise/sunset; Light and Dark are fixed. */
+    var appearance: Appearance
+        get() = runCatching { Appearance.valueOf(prefs.getString("appearance", null) ?: "") }.getOrDefault(Appearance.AUTO)
+        set(v) = prefs.edit().putString("appearance", v.name).apply()
 
     var voice: Boolean
         get() = prefs.getBoolean("voice", true)

@@ -24,7 +24,12 @@ import org.maplibre.android.geometry.LatLng as MlLatLng
  * loaded are remembered and applied once it is ready.
  */
 class MapController(context: Context) {
-    private val styleJson: String = context.assets.open("waypoint-style-dark.json").bufferedReader().use { it.readText() }
+    private val assets = context.assets
+    private val styles = HashMap<Boolean, String>()
+    private fun styleJson(dark: Boolean) = styles.getOrPut(dark) {
+        assets.open(if (dark) "waypoint-style-dark.json" else "waypoint-style-light.json").bufferedReader().use { it.readText() }
+    }
+    private var dark = true
     private var map: MapLibreMap? = null
     private var style: Style? = null
     private val density = context.resources.displayMetrics.density
@@ -38,7 +43,8 @@ class MapController(context: Context) {
     var userMovedMap = false
         private set
 
-    fun attach(view: MapView, interactive: Boolean = true) {
+    fun attach(view: MapView, interactive: Boolean = true, dark: Boolean = true) {
+        this.dark = dark
         view.getMapAsync { m ->
             map = m
             m.uiSettings.apply {
@@ -55,11 +61,28 @@ class MapController(context: Context) {
             }
             m.moveCamera(CameraUpdateFactory.newCameraPosition(
                 CameraPosition.Builder().target(MlLatLng(51.5072, -0.1276)).zoom(12.0).build()))
-            m.setStyle(Style.Builder().fromJson(styleJson)) { s ->
-                s.addImage("car-arrow", carArrow((40 * density).toInt()))
-                style = s
-                push()
-            }
+            loadStyle(m)
+        }
+    }
+
+    /**
+     * Switches between the day and night styles. The camera stays where it is, and the
+     * routes, incidents, destination and car are pushed into the new style once it loads.
+     */
+    fun setDark(dark: Boolean) {
+        if (dark == this.dark) return
+        this.dark = dark
+        map?.let { loadStyle(it) }
+    }
+
+    private fun loadStyle(m: MapLibreMap) {
+        val wanted = dark
+        style = null
+        m.setStyle(Style.Builder().fromJson(styleJson(wanted))) { s ->
+            if (wanted != dark) return@setStyle // a newer switch is already loading
+            s.addImage("car-arrow", carArrow((40 * density).toInt(), wanted))
+            style = s
+            push()
         }
     }
 
@@ -137,16 +160,17 @@ class MapController(context: Context) {
         userMovedMap = false
     }
 
-    private fun carArrow(size: Int): Bitmap {
+    /** White arrow with a navy edge at night; navy arrow with a white edge by day. */
+    private fun carArrow(size: Int, dark: Boolean): Bitmap {
         val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
         val s = size / 40f
         val path = Path().apply {
             moveTo(20f * s, 4f * s); lineTo(34f * s, 36f * s); lineTo(20f * s, 29f * s); lineTo(6f * s, 36f * s); close()
         }
-        c.drawPath(path, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor("#F5F7FB"); style = Paint.Style.FILL })
+        c.drawPath(path, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.parseColor(if (dark) "#F5F7FB" else "#141A2B"); style = Paint.Style.FILL })
         c.drawPath(path, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#0A0E1A"); this.style = Paint.Style.STROKE; strokeWidth = 2.5f * s; strokeJoin = Paint.Join.ROUND
+            color = Color.parseColor(if (dark) "#0A0E1A" else "#FFFFFF"); this.style = Paint.Style.STROKE; strokeWidth = 2.5f * s; strokeJoin = Paint.Join.ROUND
         })
         return bmp
     }

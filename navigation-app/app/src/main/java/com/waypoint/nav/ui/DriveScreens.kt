@@ -21,6 +21,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -48,13 +49,13 @@ fun TurnCard(ui: UiState, big: Boolean, modifier: Modifier = Modifier) {
     val dist = nav?.distanceToManeuver ?: step?.let { route.steps.first().distanceMeters }
     val tile = if (big) 92.dp else 64.dp
     Row(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(W.Translucent)
+        modifier.fillMaxWidth().floating(RoundedCornerShape(18.dp)).clip(RoundedCornerShape(18.dp)).background(W.Translucent)
             .border(1.dp, W.Line, RoundedCornerShape(18.dp)).padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Box(Modifier.size(tile).clip(RoundedCornerShape(14.dp)).background(W.Pink), contentAlignment = Alignment.Center) {
-            ManeuverIcon(step, W.Night, tile * 0.58f)
+            ManeuverIcon(step, W.OnAccent, tile * 0.58f)
         }
         Column {
             BasicText(dist?.let { UkUnits.maneuverDistance(it) } ?: "", style = hud(if (big) 60.sp else 40.sp))
@@ -71,7 +72,7 @@ fun TurnCard(ui: UiState, big: Boolean, modifier: Modifier = Modifier) {
 fun AlertCard(alert: Alert, modifier: Modifier = Modifier) {
     val c = incidentColor(alert.incident.type)
     Column(
-        modifier.clip(RoundedCornerShape(16.dp)).background(W.Panel).border(1.dp, c, RoundedCornerShape(16.dp)).padding(12.dp),
+        modifier.floating(RoundedCornerShape(16.dp)).clip(RoundedCornerShape(16.dp)).background(W.Panel).border(1.dp, c, RoundedCornerShape(16.dp)).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -114,7 +115,7 @@ private fun SideButtons(ui: UiState, onReport: () -> Unit, onRecenter: () -> Uni
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         RoundButton(if (ui.muted) IconPaths.MUTED else IconPaths.SPEAKER, if (ui.muted) "Unmute voice" else "Mute voice", { NavigationSession.toggleMute() })
         RoundButton(IconPaths.TARGET, "Recenter map", onRecenter)
-        RoundButton(IconPaths.WARNING, "Report a hazard", onReport, size = 64.dp, fill = W.Orange, tint = W.Night, border = false)
+        RoundButton(IconPaths.WARNING, "Report a hazard", onReport, size = 64.dp, fill = W.Orange, tint = W.OnAccent, border = false)
     }
 }
 
@@ -126,7 +127,7 @@ fun BoxScope.DriveHud(ui: UiState, onReport: () -> Unit, onRecenter: () -> Unit)
         val then = ui.route?.steps?.getOrNull((ui.nav?.stepIndex ?: 1) + 1)
         if (then != null) {
             Row(
-                Modifier.clip(RoundedCornerShape(50)).background(W.Translucent).border(1.dp, W.Line, RoundedCornerShape(50))
+                Modifier.floating(RoundedCornerShape(50)).clip(RoundedCornerShape(50)).background(W.Translucent).border(1.dp, W.Line, RoundedCornerShape(50))
                     .padding(horizontal = 12.dp, vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -138,7 +139,7 @@ fun BoxScope.DriveHud(ui: UiState, onReport: () -> Unit, onRecenter: () -> Unit)
     }
     Box(Modifier.align(Alignment.CenterEnd).padding(end = 14.dp, top = 120.dp)) { SideButtons(ui, onReport, onRecenter) }
     Column(
-        Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(W.Translucent).navigationBarsPadding()
+        Modifier.align(Alignment.BottomCenter).fillMaxWidth().floating(RectangleShape).background(W.Translucent).navigationBarsPadding()
             .padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {

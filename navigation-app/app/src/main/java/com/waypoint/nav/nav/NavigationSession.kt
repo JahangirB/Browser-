@@ -15,6 +15,7 @@ import com.waypoint.core.nav.Trip
 import com.waypoint.core.reports.ReportRules
 import com.waypoint.core.route.Route
 import com.waypoint.core.search.Place
+import com.waypoint.core.theme.Appearance
 import com.waypoint.nav.data.Config
 import com.waypoint.nav.data.IncidentClient
 import com.waypoint.nav.data.ReportStore
@@ -49,6 +50,7 @@ data class UiState(
     val message: String? = null,
     val muted: Boolean = false,
     val reportsShared: Boolean = false,
+    val appearance: Appearance = Appearance.AUTO,
 ) {
     val route: Route? get() = routes.getOrNull(selected)
 }
@@ -80,7 +82,7 @@ object NavigationSession {
         settings = Settings(app)
         voice = Voice(app)
         reports = defaultReportStore()
-        _state.update { it.copy(reportsShared = reports.shared, muted = !settings.voice) }
+        _state.update { it.copy(reportsShared = reports.shared, muted = !settings.voice, appearance = settings.appearance) }
         refreshJob = scope.launch {
             while (isActive) {
                 refreshIncidents()
@@ -178,6 +180,11 @@ object NavigationSession {
                 }
             rerouting = false
         }
+    }
+
+    fun setAppearance(a: Appearance) {
+        settings.appearance = a
+        _state.update { it.copy(appearance = a) }
     }
 
     fun toggleMute() {
