@@ -33,7 +33,7 @@ sealed interface NavEvent {
  * Follows a driver along a [Route]. Feed it every location fix; it reports progress,
  * voice prompts, off-route and arrival. Pure logic, no Android.
  */
-class RouteTracker(val route: Route) {
+class RouteTracker(val route: Route, private val announceStart: Boolean = true) {
     companion object {
         const val OFF_ROUTE_METERS = 40.0
         const val OFF_ROUTE_FIXES = 3
@@ -73,7 +73,7 @@ class RouteTracker(val route: Route) {
         val proj = if (!started) projectOnto(line, fix.pos, cum) else projectNear(fix.pos, fix.speedMps)
         if (!started) {
             started = true
-            route.steps.firstOrNull()?.let { events += NavEvent.Speak(instructionText(it)) }
+            if (announceStart) route.steps.firstOrNull()?.let { events += NavEvent.Speak(instructionText(it)) }
         }
         if (proj.distanceFromLine > OFF_ROUTE_METERS) {
             if (fix.accuracy <= MAX_USABLE_ACCURACY) {
