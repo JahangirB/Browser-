@@ -17,6 +17,11 @@ object UkUnits {
         }
     }
 
+    /** Banner distance to the next maneuver: "Now" once it is (almost) reached. */
+    fun maneuverDistance(meters: Double): String = if (meters < NOW_METERS) "Now" else distance(meters)
+
+    private const val NOW_METERS = 10.0
+
     fun mph(metersPerSecond: Double): Int = (metersPerSecond * 2.2369362921).roundToInt()
 
     fun duration(seconds: Double): String {

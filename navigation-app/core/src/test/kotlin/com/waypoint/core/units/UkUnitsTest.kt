@@ -13,4 +13,11 @@ class UkUnitsTest {
     @Test fun mphFromMetresPerSecond() = assertEquals(30, UkUnits.mph(13.4112))
     @Test fun durationMinutes() = assertEquals("12 min", UkUnits.duration(12 * 60.0 + 10))
     @Test fun durationHours() = assertEquals("1 h 05 min", UkUnits.duration(3900.0))
+
+    @Test fun maneuverAtOrJustPassedReadsNow() {
+        assertEquals("Now", UkUnits.maneuverDistance(0.0))
+        assertEquals("Now", UkUnits.maneuverDistance(9.0))
+        assertEquals("20 yd", UkUnits.maneuverDistance(20.0))
+        assertEquals("0.6 mi", UkUnits.maneuverDistance(1000.0))
+    }
 }

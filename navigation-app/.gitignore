@@ -4,3 +4,6 @@ local.properties
 *.iml
 .idea/
 .kotlin/
+
+# The repository root ignores data/ (browser profile volume); this is source code.
+!app/src/main/java/com/waypoint/nav/data/

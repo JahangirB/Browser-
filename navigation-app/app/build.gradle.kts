@@ -56,6 +56,11 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    // Car template tests run on Robolectric so the library's span and list checks are real.
+    testOptions { unitTests.isIncludeAndroidResources = true }
+    // Reuse core's recorded service responses (e.g. a real London route) in app tests.
+    sourceSets["test"].resources.srcDir("../core/src/test/resources")
+
     buildFeatures {
         compose = true
         buildConfig = true
@@ -85,4 +90,5 @@ dependencies {
     implementation(libs.coroutines.android)
     implementation(libs.coroutines.play)
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
 }

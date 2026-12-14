@@ -57,7 +57,7 @@ fun TurnCard(ui: UiState, big: Boolean, modifier: Modifier = Modifier) {
             ManeuverIcon(step, W.Night, tile * 0.58f)
         }
         Column {
-            BasicText(dist?.let { UkUnits.distance(it) } ?: "", style = hud(if (big) 60.sp else 40.sp))
+            BasicText(dist?.let { UkUnits.maneuverDistance(it) } ?: "", style = hud(if (big) 60.sp else 40.sp))
             BasicText(
                 step?.let { instructionText(it) }?.uppercase() ?: "",
                 style = hud(if (big) 21.sp else 19.sp, FontWeight.Bold).copy(letterSpacing = 0.6.sp),
