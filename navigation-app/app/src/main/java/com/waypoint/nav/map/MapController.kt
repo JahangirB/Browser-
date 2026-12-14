@@ -24,7 +24,7 @@ import org.maplibre.android.geometry.LatLng as MlLatLng
  * loaded are remembered and applied once it is ready.
  */
 class MapController(context: Context) {
-    private val styleJson: String = context.assets.open("waypoint-style.json").bufferedReader().use { it.readText() }
+    private val styleJson: String = context.assets.open("waypoint-style-dark.json").bufferedReader().use { it.readText() }
     private var map: MapLibreMap? = null
     private var style: Style? = null
     private val density = context.resources.displayMetrics.density
