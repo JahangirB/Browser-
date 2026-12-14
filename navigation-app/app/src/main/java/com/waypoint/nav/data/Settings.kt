@@ -4,6 +4,7 @@ import android.content.Context
 import com.waypoint.core.geo.LatLng
 import com.waypoint.core.search.Place
 import com.waypoint.core.theme.Appearance
+import com.waypoint.core.theme.sunArea
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -21,6 +22,15 @@ class Settings(context: Context) {
     var appearance: Appearance
         get() = runCatching { Appearance.valueOf(prefs.getString("appearance", null) ?: "") }.getOrDefault(Appearance.AUTO)
         set(v) = prefs.edit().putString("appearance", v.name).apply()
+
+    /** Coarse last area (see [sunArea]) so Auto is right before the first fix. */
+    var sunArea: LatLng?
+        get() = if (prefs.contains("sunLat") && prefs.contains("sunLon"))
+            sunArea(LatLng(prefs.getFloat("sunLat", 0f).toDouble(), prefs.getFloat("sunLon", 0f).toDouble())) else null
+        set(v) = prefs.edit().apply {
+            if (v == null) remove("sunLat").remove("sunLon")
+            else putFloat("sunLat", v.lat.toFloat()).putFloat("sunLon", v.lon.toFloat())
+        }.apply()
 
     var voice: Boolean
         get() = prefs.getBoolean("voice", true)

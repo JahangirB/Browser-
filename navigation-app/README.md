@@ -51,7 +51,7 @@ Waypoint has two looks, each designed for its own conditions rather than one bei
 
 Choose in **Settings → Appearance**:
 
-- **Auto** (the default): light from sunrise to sunset where you are, dark the rest of the time. It works out sunrise and sunset from your location, so it changes at the right time anywhere in the UK, from Cornwall to Shetland. Before your location is known it follows your phone's dark-theme setting.
+- **Auto** (the default): light from sunrise to sunset where you are, dark the rest of the time. It works out sunrise and sunset from your location, so it changes at the right time anywhere in the UK, from Cornwall to Shetland. It remembers roughly where you were last (to about 10 km, on the phone only), so it's right from the moment the app opens. The very first time, before it has your location, it follows your phone's dark-theme setting.
 - **Light** or **Dark**: always that look.
 
 Switching never interrupts a drive: the route, reports and your position stay on the map.

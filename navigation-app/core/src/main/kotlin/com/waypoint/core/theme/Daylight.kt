@@ -51,3 +51,11 @@ fun resolveDark(appearance: Appearance, pos: LatLng?, epochMillis: Long, systemD
     Appearance.DARK -> true
     Appearance.AUTO -> if (pos == null) systemDark else !isDaylight(pos, epochMillis)
 }
+
+/**
+ * A position rounded to 0.1° (about 10 km), kept between launches so Auto can pick day or
+ * night on the very first frame, before a location fix arrives. Sunrise and sunset move by
+ * well under a minute across that distance.
+ */
+fun sunArea(pos: LatLng): LatLng =
+    LatLng(Math.round(pos.lat * 10) / 10.0, Math.round(pos.lon * 10) / 10.0)

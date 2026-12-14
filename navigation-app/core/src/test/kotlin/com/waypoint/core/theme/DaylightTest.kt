@@ -47,4 +47,14 @@ class DaylightTest {
         assertEquals(false, resolveDark(Appearance.LIGHT, london, utc("2026-12-21T23:00:00Z"), systemDark = true))
         assertEquals(true, resolveDark(Appearance.DARK, london, utc("2026-06-21T12:00:00Z"), systemDark = false))
     }
+
+    @Test fun sunAreaIsCoarseToAboutTenKilometres() =
+        assertEquals(LatLng(51.5, -0.1), sunArea(LatLng(51.5072, -0.1276)))
+
+    @Test fun sunAreaKeepsSunsetWithinAMinuteOrSo() {
+        // Rounding moves Penzance by at most ~5 km: sunset shifts by well under a minute.
+        val penzance = LatLng(50.1186, -5.5372)
+        val t = utc("2026-12-21T16:05:00Z")
+        assertEquals(sunElevationDegrees(penzance, t), sunElevationDegrees(sunArea(penzance), t), 0.15)
+    }
 }

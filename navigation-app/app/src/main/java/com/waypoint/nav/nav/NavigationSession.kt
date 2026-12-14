@@ -16,6 +16,7 @@ import com.waypoint.core.reports.ReportRules
 import com.waypoint.core.route.Route
 import com.waypoint.core.search.Place
 import com.waypoint.core.theme.Appearance
+import com.waypoint.core.theme.sunArea
 import com.waypoint.nav.data.Config
 import com.waypoint.nav.data.IncidentClient
 import com.waypoint.nav.data.ReportStore
@@ -51,6 +52,8 @@ data class UiState(
     val muted: Boolean = false,
     val reportsShared: Boolean = false,
     val appearance: Appearance = Appearance.AUTO,
+    /** Coarse area of the latest fix, remembered between launches; Auto uses it until a fix arrives. */
+    val sunArea: LatLng? = null,
 ) {
     val route: Route? get() = routes.getOrNull(selected)
 }
@@ -82,7 +85,7 @@ object NavigationSession {
         settings = Settings(app)
         voice = Voice(app)
         reports = defaultReportStore()
-        _state.update { it.copy(reportsShared = reports.shared, muted = !settings.voice, appearance = settings.appearance) }
+        _state.update { it.copy(reportsShared = reports.shared, muted = !settings.voice, appearance = settings.appearance, sunArea = settings.sunArea) }
         refreshJob = scope.launch {
             while (isActive) {
                 refreshIncidents()
@@ -100,6 +103,11 @@ object NavigationSession {
         val bearing = if (loc.hasBearing() && loc.speed > 2f) loc.bearing.toDouble() else _state.value.bearing
         _state.update { it.copy(position = pos, bearing = bearing, speedMps = if (loc.hasSpeed()) loc.speed.toDouble() else 0.0) }
         if (first) scope.launch { refreshIncidents() }
+        val area = sunArea(pos)
+        if (area != _state.value.sunArea) {
+            settings.sunArea = area
+            _state.update { it.copy(sunArea = area) }
+        }
 
         val t = trip ?: return
         if (_state.value.mode != Mode.DRIVE) return

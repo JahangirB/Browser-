@@ -2,7 +2,9 @@ package com.waypoint.nav.data
 
 import android.content.Context
 import org.robolectric.RuntimeEnvironment
+import com.waypoint.core.geo.LatLng
 import com.waypoint.core.theme.Appearance
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -24,5 +26,12 @@ class SettingsTest {
     @Test fun unknownStoredAppearanceFallsBackToAuto() {
         context.getSharedPreferences("waypoint", Context.MODE_PRIVATE).edit().putString("appearance", "SEPIA").commit()
         assertEquals(Appearance.AUTO, Settings(context).appearance)
+    }
+
+    @Test fun sunAreaStartsUnknown() = assertNull(Settings(context).sunArea)
+
+    @Test fun sunAreaIsRemembered() {
+        Settings(context).sunArea = LatLng(53.8, -1.5)
+        assertEquals(LatLng(53.8, -1.5), Settings(context).sunArea)
     }
 }

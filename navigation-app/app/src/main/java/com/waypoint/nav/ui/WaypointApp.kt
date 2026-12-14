@@ -50,7 +50,7 @@ private sealed interface Overlay {
 @Composable
 fun WaypointApp(onThemeChanged: (dark: Boolean) -> Unit = {}) {
     val ui by NavigationSession.state.collectAsStateWithLifecycle()
-    val dark = rememberDark(ui.appearance, ui.position)
+    val dark = rememberDark(ui.appearance, ui.position ?: ui.sunArea)
     LaunchedEffect(dark) { onThemeChanged(dark) }
     WaypointTheme(dark) { AppContent(ui, dark) }
 }
